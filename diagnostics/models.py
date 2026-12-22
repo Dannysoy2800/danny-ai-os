@@ -1,4 +1,4 @@
-"""Typed models used by the diagnostics engine."""
+""""Typed models used by the diagnostics engine."""
 
 from dataclasses import dataclass, field
 from enum import Enum
@@ -33,7 +33,7 @@ class DiagnosticReport:
 
     @property
     def ready(self) -> bool:
-        """True only when every required component passed."""
+        """True only when the overall status is READY."""
         return self.status is HealthStatus.READY
 
     def to_dict(self) -> dict:
