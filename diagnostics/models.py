@@ -1,4 +1,4 @@
-""""Typed models used by the diagnostics engine."""
+"""Typed models used by the diagnostics engine."""
 
 from dataclasses import dataclass, field
 from enum import Enum
