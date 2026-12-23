@@ -1,106 +1,86 @@
-# 💻 Danny AI OS
+# Danny AI OS
 
-> Personal AI Operating System - Python-based intelligent automation platform
+> A small, modular Python foundation for building personal AI and workflow automation experiments.
 
-[![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)](https://python.org)
-[![MIT License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE.md)
-[![LangGraph](https://img.shields.io/badge/LangGraph-Enabled-purple)](https://github.com/topics/langgraph)
-[![Status](https://img.shields.io/badge/Status-Active%20Development-green)](https://github.com/Dannysoy2800/danny-ai-os)
+[![Python](https://img.shields.io/badge/Python-3.11%20%7C%203.12-3776AB?style=flat&logo=python&logoColor=white)](https://www.python.org/)
+[![LangGraph](https://img.shields.io/badge/LangGraph-powered-purple)](https://github.com/langchain-ai/langgraph)
+[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE.md)
 
-## 📋 Overview
+## What it does
 
-A comprehensive **Personal AI Operating System** that serves as an intelligent automation platform. This project combines Python's power with modern AI frameworks to create a personalized AI assistant ecosystem.
+The current runnable core accepts a message, passes it through a LangGraph workflow, and returns it unchanged through the `manager` node.
 
-### ✅ What's Implemented
+An optional Telegram bot integration can send text messages to an OpenAI Responses API model.
 
-- 🏗️ **Solid Foundation** - Complete project structure with 17+ files
-- 🐍 **Python Application** - Core `app.py` with main functionality
-- 🔧 **Build System** - `Makefile` for easy development workflow
-- 📦 **Dependencies** - `requirements.txt` & `requirements-dev.txt`
-- 🔒 **MIT Licensed** - Open source and professional
-- ⚙️ **Configuration** - `.env.example`, `.editorconfig`, pre-commit hooks
-- 📁 **Modular Architecture**:
-  - `agents/` - AI agent implementations
-  - `system/` - Core system components  
-  - `workflows/` - Automation workflows
-  - `policies/` - Security and governance
-  - `docs/` - Documentation
+## Quick start
 
-### 🔄 Currently Active
-
-- 🤖 Agent framework development
-- 📋 Workflow automation system
-- 🔐 Security policies implementation
-- 📖 Documentation expansion
-
-## 🚀 Quick Start
+Python 3.11 or 3.12 is recommended.
 
 ```bash
-# Clone the repository
 git clone https://github.com/Dannysoy2800/danny-ai-os.git
 cd danny-ai-os
 
-# Set up environment
-cp .env.example .env
-# Edit .env with your configuration
+python -m venv .venv
+source .venv/bin/activate
 
-# Install dependencies
 pip install -r requirements.txt
+pip install -r requirements-dev.txt
 
-# Run the application
-python app.py
-
-# Or use Make commands
-make install    # Install dependencies
-make run        # Run the application
-make test       # Run tests (when available)
+python app.py --message "Build a practical AI workflow"
+python -m pytest -v
 ```
 
-## 📁 Project Architecture
+## Optional Telegram integration
 
+1. Copy the environment template:
+
+   ```bash
+   cp .env.example .env
+   ```
+
+2. Add a Telegram bot token and OpenAI API key to `.env`.
+3. Start the bot:
+
+   ```bash
+   python bot.py
+   ```
+
+Never commit `.env` or real API keys.
+
+## Project structure
+
+```text
+agents/       Agent implementations and templates
+system/       Operating principles and system prompts
+workflows/    Workflow definitions
+policies/     Memory and tool policies
+tests/        Automated tests
+app.py        LangGraph application entry point
+bot.py        Optional Telegram OpenAI bot
 ```
-danny-ai-os/
-├── agents/              # AI agent implementations
-├── system/              # Core system components
-├── workflows/           # Automation workflows  
-├── policies/            # Security & governance
-├── docs/                # Documentation
-├── .github/             # GitHub workflows
-├── app.py              # Main application
-├── Makefile            # Build system
-├── requirements.txt    # Python dependencies
-├── LICENSE.md          # MIT License
-└── README.md           # This file
+
+## Development
+
+```bash
+make test
+make lint
+make check-format
+make run
 ```
 
-## 🎯 Features & Roadmap
+## Roadmap
 
-### ✅ Current Features
-- 🏗️ Modular architecture
-- 🔧 Development environment setup
-- 📋 Project documentation
-- 🔒 Security-first approach
+- Add meaningful agent roles instead of placeholder implementations
+- Add typed workflow state and orchestration
+- Add memory with explicit retention and deletion rules
+- Add tool integrations behind the existing policy boundary
+- Add an end-to-end bot test using a mocked OpenAI client
+- Add a working demo and short architecture diagram
 
-### 🔄 In Development  
-- 🤖 Agent communication system
-- 🔄 Workflow orchestration
-- 💾 Memory management
-- 🌐 API integrations
+## Contributing
 
-### 📋 Planned Features
-- 🗣️ Voice interface integration
-- 📊 Dashboard and monitoring
-- 🔌 Plugin ecosystem
-- ☁️ Cloud deployment options
+Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) before submitting changes.
 
-## 🏷️ Topics
-`ai` `ai-agent` `automation` `langgraph` `llm` `openai` `personal-ai` `python`
+## License
 
-## 📄 License
-This project is licensed under the [MIT License](LICENSE.md).
-
-## 🤝 Contributing
-Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
-
----
-*Empowering personal productivity through intelligent automation* 🚀
+Licensed under the [MIT License](LICENSE.md).
