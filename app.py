@@ -1,3 +1,4 @@
+import argparse
 from typing import TypedDict
 
 from langgraph.graph import END, StateGraph
@@ -8,7 +9,6 @@ class State(TypedDict):
 
 
 def manager(state: State) -> State:
-    print("🧠 Manager:", state["message"])
     return state
 
 
@@ -24,7 +24,18 @@ graph = build_graph()
 
 
 def main() -> None:
-    graph.invoke({"message": "Hello Danny AI OS!"})
+    parser = argparse.ArgumentParser(
+        description="Run the Danny AI OS manager workflow."
+    )
+    parser.add_argument(
+        "--message",
+        default="Hello Danny AI OS!",
+        help="Message to pass through the workflow.",
+    )
+    args = parser.parse_args()
+
+    result = graph.invoke({"message": args.message})
+    print(result["message"])
 
 
 if __name__ == "__main__":

@@ -39,4 +39,4 @@ jobs:
         run: python -m pytest -v --cov=. --cov-report=term-missing
 
       - name: Run application smoke test
-        run: python app.py
+        run: python app.py --message "CI smoke test"

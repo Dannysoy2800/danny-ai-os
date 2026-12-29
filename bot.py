@@ -4,21 +4,30 @@ import os
 from dotenv import load_dotenv
 from openai import AsyncOpenAI
 from telegram import Update
-from telegram.ext import Application, CommandHandler, ContextTypes, MessageHandler, filters
+from telegram.ext import (
+    Application,
+    CommandHandler,
+    ContextTypes,
+    MessageHandler,
+    filters,
+)
 
 load_dotenv()
 logging.basicConfig(level=logging.INFO)
 
-TELEGRAM_BOT_TOKEN = os.environ["TELEGRAM_BOT_TOKEN"]
-OPENAI_API_KEY = os.environ["OPENAI_API_KEY"]
 MODEL = os.getenv("OPENAI_MODEL", "gpt-4o-mini")
-
-client = AsyncOpenAI(api_key=OPENAI_API_KEY)
 SYSTEM_PROMPT = (
     "You are Danny AI Assistant, a helpful and safe personal assistant. "
     "Reply in the same language as the user. Be concise and practical. "
     "Never claim to have completed an external action unless it was actually completed."
 )
+
+
+def create_openai_client() -> AsyncOpenAI:
+    api_key = os.getenv("OPENAI_API_KEY")
+    if not api_key:
+        raise RuntimeError("OPENAI_API_KEY is not configured")
+    return AsyncOpenAI(api_key=api_key)
 
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
@@ -41,6 +50,7 @@ async def chat(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
         return
 
     try:
+        client = context.application.bot_data["openai"]
         response = await client.responses.create(
             model=MODEL,
             instructions=SYSTEM_PROMPT,
@@ -55,7 +65,12 @@ async def chat(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
 
 
 def main() -> None:
-    application = Application.builder().token(TELEGRAM_BOT_TOKEN).build()
+    telegram_bot_token = os.getenv("TELEGRAM_BOT_TOKEN")
+    if not telegram_bot_token:
+        raise RuntimeError("TELEGRAM_BOT_TOKEN is not configured")
+
+    application = Application.builder().token(telegram_bot_token).build()
+    application.bot_data["openai"] = create_openai_client()
     application.add_handler(CommandHandler("start", start))
     application.add_handler(CommandHandler("help", help_command))
     application.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, chat))
